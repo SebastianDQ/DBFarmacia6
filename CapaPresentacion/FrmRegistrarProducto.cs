@@ -55,7 +55,7 @@ namespace CapaPresentacion
                 {
                     this.Insert = true;
                 }
-
+                
                 if (this.Insert)
                 {
                     rpta = CNProducto.Guardar(
@@ -63,7 +63,7 @@ namespace CapaPresentacion
                     this.txtnombre.Text,
                     this.txtprincipio.Text,
                     this.txtPresentacion.Text,
-                    Convert.ToInt32(this.txtid_proveedor.Text), // ✅ correcto
+                    Convert.ToInt32(this.txtid_proveedor.Text),
                     this.txtdescripcion.Text,
                     this.dtpfingreso.Value,
                     this.dtpfvencimiento.Value,
@@ -82,7 +82,7 @@ namespace CapaPresentacion
                     this.txtnombre.Text,
                     this.txtprincipio.Text,
                     this.txtPresentacion.Text,
-                    Convert.ToInt32(this.txtid_proveedor.Text), // ✅ solo una vez
+                    Convert.ToInt32(this.txtid_proveedor.Text), 
                     this.txtdescripcion.Text,
                     this.dtpfingreso.Value,
                     this.dtpfvencimiento.Value,

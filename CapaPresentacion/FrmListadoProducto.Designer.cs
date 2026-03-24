@@ -40,6 +40,8 @@
             this.btnnuevo = new System.Windows.Forms.Button();
             this.btneditar = new System.Windows.Forms.Button();
             this.btneliminar = new System.Windows.Forms.Button();
+            this.label3 = new System.Windows.Forms.Label();
+            this.lblTotal = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dlistado)).BeginInit();
@@ -70,13 +72,14 @@
             // 
             // btnsalir
             // 
-            this.btnsalir.Location = new System.Drawing.Point(451, 26);
+            this.btnsalir.Location = new System.Drawing.Point(448, 26);
             this.btnsalir.Margin = new System.Windows.Forms.Padding(2);
             this.btnsalir.Name = "btnsalir";
             this.btnsalir.Size = new System.Drawing.Size(57, 21);
             this.btnsalir.TabIndex = 3;
             this.btnsalir.Text = "&Salir";
             this.btnsalir.UseVisualStyleBackColor = true;
+            this.btnsalir.Click += new System.EventHandler(this.btnsalir_Click);
             // 
             // btnbuscar
             // 
@@ -87,6 +90,7 @@
             this.btnbuscar.TabIndex = 2;
             this.btnbuscar.Text = "&Buscar";
             this.btnbuscar.UseVisualStyleBackColor = true;
+            this.btnbuscar.Click += new System.EventHandler(this.btnbuscar_Click);
             // 
             // txtbuscar
             // 
@@ -115,11 +119,12 @@
             this.rbtncodigo.Location = new System.Drawing.Point(86, 17);
             this.rbtncodigo.Margin = new System.Windows.Forms.Padding(2);
             this.rbtncodigo.Name = "rbtncodigo";
-            this.rbtncodigo.Size = new System.Drawing.Size(58, 17);
+            this.rbtncodigo.Size = new System.Drawing.Size(46, 17);
             this.rbtncodigo.TabIndex = 2;
             this.rbtncodigo.TabStop = true;
-            this.rbtncodigo.Text = "Codigo";
+            this.rbtncodigo.Text = "Lote";
             this.rbtncodigo.UseVisualStyleBackColor = true;
+            this.rbtncodigo.CheckedChanged += new System.EventHandler(this.rbtncodigo_CheckedChanged);
             // 
             // rbtnnombre
             // 
@@ -144,6 +149,7 @@
             this.dlistado.RowTemplate.Height = 24;
             this.dlistado.Size = new System.Drawing.Size(683, 160);
             this.dlistado.TabIndex = 9;
+            this.dlistado.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dlistado_CellContentClick);
             // 
             // btnnuevo
             // 
@@ -154,6 +160,7 @@
             this.btnnuevo.TabIndex = 12;
             this.btnnuevo.Text = "&Nuevo";
             this.btnnuevo.UseVisualStyleBackColor = true;
+            this.btnnuevo.Click += new System.EventHandler(this.btnnuevo_Click);
             // 
             // btneditar
             // 
@@ -164,6 +171,7 @@
             this.btneditar.TabIndex = 13;
             this.btneditar.Text = "&Editar";
             this.btneditar.UseVisualStyleBackColor = true;
+            this.btneditar.Click += new System.EventHandler(this.btneditar_Click);
             // 
             // btneliminar
             // 
@@ -174,12 +182,33 @@
             this.btneliminar.TabIndex = 14;
             this.btneliminar.Text = "&Eliminar";
             this.btneliminar.UseVisualStyleBackColor = true;
+            this.btneliminar.Click += new System.EventHandler(this.btneliminar_Click);
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(285, 335);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(0, 13);
+            this.label3.TabIndex = 16;
+            // 
+            // lblTotal
+            // 
+            this.lblTotal.AutoSize = true;
+            this.lblTotal.Location = new System.Drawing.Point(12, 307);
+            this.lblTotal.Name = "lblTotal";
+            this.lblTotal.Size = new System.Drawing.Size(35, 13);
+            this.lblTotal.TabIndex = 17;
+            this.lblTotal.Text = "label2";
+            this.lblTotal.Click += new System.EventHandler(this.lblTotal_Click);
             // 
             // FrmListadoProducto
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lblTotal);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.btneliminar);
             this.Controls.Add(this.btneditar);
             this.Controls.Add(this.btnnuevo);
@@ -188,6 +217,7 @@
             this.Controls.Add(this.label1);
             this.Name = "FrmListadoProducto";
             this.Text = "FrmListadoProducto";
+            this.Load += new System.EventHandler(this.FrmListadoProducto_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
@@ -206,11 +236,13 @@
         private System.Windows.Forms.Button btnbuscar;
         private System.Windows.Forms.TextBox txtbuscar;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.RadioButton rbtncodigo;
         private System.Windows.Forms.RadioButton rbtnnombre;
         private System.Windows.Forms.DataGridView dlistado;
         private System.Windows.Forms.Button btnnuevo;
         private System.Windows.Forms.Button btneditar;
         private System.Windows.Forms.Button btneliminar;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblTotal;
+        public System.Windows.Forms.RadioButton rbtncodigo;
     }
 }

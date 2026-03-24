@@ -145,16 +145,17 @@ namespace CapaDatos
         {
             string resul = "";
             SqlConnection conexion = new SqlConnection();
+
             try
             {
                 conexion.ConnectionString = Conexion.Conn;
                 conexion.Open();
-                SqlCommand Cmd = new SqlCommand("speliminar_producto", conexion);
+                SqlCommand Cmd = new SqlCommand("SPEliminar_Producto", conexion);
                 Cmd.CommandType = CommandType.StoredProcedure;
 
                 Cmd.Parameters.AddWithValue("@idproducto", prod.Idproducto);
 
-                resul = Cmd.ExecuteNonQuery() == 1 ? "OK" : "No se pudo eliminar el registro";
+                resul = Cmd.ExecuteNonQuery() == 1 ? "Ok" : "No se pudo eliminar el registro";
             }
             catch (Exception ex)
             {
@@ -167,6 +168,7 @@ namespace CapaDatos
                     conexion.Close();
                 }
             }
+
             return resul;
         }
 
@@ -205,9 +207,9 @@ namespace CapaDatos
             try
             {
                 conexion.ConnectionString = Conexion.Conn;
-                SqlCommand Cmd = new SqlCommand("spbuscar_producto_codigo", conexion);
+                SqlCommand Cmd = new SqlCommand("SPBuscar_Producto_codigo", conexion);
                 Cmd.CommandType = CommandType.StoredProcedure;
-                Cmd.Parameters.AddWithValue("@codigo", prod.Buscar);
+                Cmd.Parameters.AddWithValue("@lote", prod.Buscar);
                 SqlDataAdapter SqlDat = new SqlDataAdapter(Cmd);
                 SqlDat.Fill(resul);
             }

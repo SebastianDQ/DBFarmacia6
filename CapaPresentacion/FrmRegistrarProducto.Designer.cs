@@ -411,12 +411,12 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.ComboBox cboidcategoria;
         private System.Windows.Forms.Label label8;
         public System.Windows.Forms.TextBox txtprincipio;
         private System.Windows.Forms.Label label12;
         public System.Windows.Forms.TextBox txtPresentacion;
         private System.Windows.Forms.Label label13;
         public System.Windows.Forms.TextBox txtid_proveedor;
+        public System.Windows.Forms.ComboBox cboidcategoria;
     }
 }
